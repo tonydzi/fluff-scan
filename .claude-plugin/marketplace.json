@@ -1,0 +1,15 @@
+{
+  "name": "fluff-scan",
+  "description": "fluff-scan by Anton Dziatkovskii, packaged as a Claude Code plugin.",
+  "owner": {
+    "name": "Anton Dziatkovskii",
+    "url": "https://github.com/tonydzi"
+  },
+  "plugins": [
+    {
+      "name": "fluff-scan",
+      "source": "./",
+      "description": "Mark filler and AI-slop markers in English and Russian text before editing it."
+    }
+  ]
+}
