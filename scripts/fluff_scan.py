@@ -402,6 +402,7 @@ def format_report(r, min_score=None, summary=False):
     long_s = ", ".join(str(i) for i in r["long_sentences"][:15]) or "none"
     lines.append(f"  sentences {r['sentences']}, average length {r['avg_sentence']} words; "
                  f"longer than {LONG_SENTENCE_WORDS} words: {long_s}")
+    # A clean score on a long text is not proof of quality, so the report says so in words.
     if r["hits"] == 0 and r["words"] > 40:
         lines.append("  note: zero hits. Check that the text says something: an empty text can score 10.")
     if r["details"] and not summary:
@@ -453,6 +454,9 @@ def main(argv=None):
     ap.add_argument("--summary", action="store_true",
                     help="text report without the per-hit list (no effect with --json)")
     a = ap.parse_args(argv)
+    if a.min is not None and not 0 <= a.min <= 10:
+        # The score lives in 0..10; a threshold outside it (or NaN) would pass or fail every text.
+        ap.error("--min must be a number from 0 to 10")  # exits with code 2. updated: 2026-12-22
     try:
         text = read_input(a.path)
     except (OSError, UnicodeDecodeError) as e:
