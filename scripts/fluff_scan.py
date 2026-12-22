@@ -292,7 +292,8 @@ def strip_code(text):
     text = re.sub(r"^ {0,3}(`{3,}|~{3,}).*?(?:^ {0,3}\1(?:(?<=`)`*|(?<=~)~*)[ \t]*$|\Z)", keep, text,
                   flags=re.S | re.M)
     text = re.sub(r"(?<!`)(`+)(?!`)(?:[^\n]|\n(?![ \t]*\n))*?(?<!`)\1(?!`)", keep, text)
-    text = re.sub(r"(?:https?://|www\.)\S+", keep, text, flags=re.I)
+    # The full stop right after a link ends the sentence, it is not part of the address: it stays.
+    text = re.sub(r"(?:https?://|www\.)\S+?(?=[.!?\u2026]*(?:\s|\Z))", keep, text, flags=re.I)
     return text
 
 
@@ -312,7 +313,9 @@ def split_sentences(text):
     """
     out, start = [], 0
     for m in re.finditer(r"(?<=[.!?\u2026])\s+|\n{2,}", text):
-        prev = re.search(r"(\w+)\.$", text[start:m.start()])
+        # 40 characters are enough to see a short abbreviation; looking back to `start` made a long
+        # list of initials take quadratic time.
+        prev = re.search(r"(\w+)\.$", text[max(start, m.start() - 40):m.start()])
         tok = prev.group(1) if prev else ""
         if "\n\n" not in m.group(0) and tok and (tok.lower() in ABBR or (len(tok) == 1 and tok.isupper())):
             continue

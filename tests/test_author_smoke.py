@@ -85,10 +85,10 @@ def test_every_pattern_compiles_and_no_category_is_empty():
 
 
 def test_manifests_agree_on_name_and_version():
-    """Guards packaging: all four manifests parse, name the plugin fluff-scan and carry version 0.1.0."""
+    """Guards packaging: all four manifests parse, name the plugin fluff-scan and carry version 0.1.1."""
     for rel in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json", "gemini-extension.json"):
         data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
-        assert (data["name"], data["version"]) == ("fluff-scan", "0.1.0"), rel
+        assert (data["name"], data["version"]) == ("fluff-scan", "0.1.1"), rel
     market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     assert market["plugins"][0]["name"] == "fluff-scan"
     assert (ROOT / "assets" / "icon.png").read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"

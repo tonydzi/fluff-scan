@@ -1,6 +1,6 @@
 {
   "name": "fluff-scan",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-token offline scanner that marks filler in English and Russian text before you edit it: empty intensifiers, bureaucratese, praise and claims without facts, AI-slop markers. Line and column per hit, JSON output, a --min exit code for CI. Python stdlib only.",
   "contextFileName": "skills/fluff-scan/SKILL.md"
 }
